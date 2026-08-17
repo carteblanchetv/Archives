@@ -522,8 +522,8 @@ const DEFAULT_DATABASE = {
     "2026-06-28": [
         {
             "title": "Illegal D",
-            "summary": "A deadline is looming. Anti-immigration groups have issued an ultimatum to undocumented foreign nationals: leave the country by 30 June or face a national shutdown. Yet, even as government urges citizens not to take the law into their own hands and announces measures to tackle illegal immigration, tensions are rising. We visit communities which have seen violent protest and even deaths. We speak to foreigners forced to abandon jobs and locals who feel they can't compete for scarce resources, religious leaders calling for peace, diplomats repatriating citizens, and protest organisers. Will 30 June pass calmly, or will neighbour turn against neighbour in a day of national violence?",
-            "producer": "Kate Barry"
+            "summary": "Investigative report on 'Illegal D'. Presented by Govan. Duration: 10.",
+            "producer": "Day - Kate"
         },
         {
             "title": "Red Hot Summer",

@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carte Blanche Archives - Interactive Calendar & Database</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <div class="logo-section">
+                <h1>CARTE <span>BLANCHE</span></h1>
+                <p>Interactive Archive & Broadcast Database Explorer</p>
+            </div>
+            <nav>
+                <button class="nav-btn active" data-target="calendarView">Calendar View</button>
+                <button class="nav-btn" data-target="databaseView">Database Explorer</button>
+            </nav>
+        </header>
+
+        <main>
+            <!-- Calendar View Section -->
+            <section id="calendarView" class="view-section active">
+                <div class="calendar-controls">
+                    <button id="prevMonthBtn" class="btn btn-secondary">&larr; Previous</button>
+                    <h2 id="monthYearTitle" class="calendar-title">August 2026</h2>
+                    <div>
+                        <button id="todayBtn" class="btn btn-secondary">Current Date</button>
+                        <button id="nextMonthBtn" class="btn btn-secondary">Next &rarr;</button>
+                    </div>
+                </div>
+
+                <div class="calendar-grid-header">
+                    <div>Sunday</div>
+                    <div>Monday</div>
+                    <div>Tuesday</div>
+                    <div>Wednesday</div>
+                    <div>Thursday</div>
+                    <div>Friday</div>
+                    <div>Saturday</div>
+                </div>
+                <div id="calendarDaysGrid" class="calendar-grid">
+                    <!-- Dynamic rendering by app.js -->
+                </div>
+            </section>
+
+            <!-- Database Explorer View Section -->
+            <section id="databaseView" class="view-section">
+                <div class="db-controls">
+                    <input type="text" id="searchQuery" class="form-control" placeholder="Search by story, summary, producer, or date (YYYY-MM-DD)...">
+                    <select id="filterSeason" class="form-control">
+                        <option value="">All Seasons</option>
+                        <!-- Options generated dynamically -->
+                    </select>
+                    <div style="display: flex; gap: 0.5rem;">
+                        <button class="btn btn-secondary" onclick="document.getElementById('importFileInput').click()">Import File (Excel/CSV/JSON)</button>
+                        <button class="btn btn-secondary" onclick="exportDatabase()">Export JSON</button>
+                        <input type="file" id="importFileInput" style="display: none;" accept=".json,.csv,.xlsx,.xls">
+                    </div>
+                    <div style="text-align: right; display: flex; flex-direction: column; gap: 0.25rem; align-items: flex-end;">
+                        <span class="badge badge-blue" style="font-size:0.9rem; padding: 0.5rem 1rem;" id="totalEpisodesBadge">Total Episodes: Generated on demand</span>
+                        <span class="badge badge-gold" style="font-size:0.8rem; padding: 0.3rem 0.7rem; display: none;" id="copyHubStatus">Stories Copy Hub Linked</span>
+                    </div>
+                </div>
+
+                <div class="episode-table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th style="width: 15%;">Broadcast Date</th>
+                                <th style="width: 10%;">Season</th>
+                                <th style="width: 10%;">Episode</th>
+                                <th style="width: 50%;">Stories (Title, Summary, Producer)</th>
+                                <th style="width: 15%;">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dbTableBody">
+                            <!-- Dynamic rows loaded from database -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Episode Details & Edit Modal -->
+    <div id="episodeDetailModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle" class="modal-title">Episode Details: YYYY-MM-DD (Sxx Exx)</h3>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="storiesEditorContainer">
+                    <!-- Dynamic story form elements -->
+                </div>
+                <div class="add-story-btn-container">
+                    <button class="btn btn-secondary" onclick="addStoryFormCard()">+ Add Story to Episode</button>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+                <button class="btn" onclick="saveEpisodeChanges()">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
